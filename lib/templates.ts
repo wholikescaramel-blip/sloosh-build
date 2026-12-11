@@ -29,13 +29,12 @@ export const TEMPLATES: Record<"catalogue" | "blockworld" | "brickmini", SpaceTe
       { key: "photo", label: "Product photo", type: "image" },
       { key: "brief", label: "Short brief", type: "text", placeholder: "e.g. matte black steel water bottle for gym-goers" },
     ],
-    promptTemplate:
-      "Professional e-commerce catalogue photograph of this product: {photo}. Brief: {brief}. Photorealistic, high detail, commercial product photography.",
+    promptTemplate: "Product photo of {photo}. {brief}. Sharp commercial e-commerce photography.",
     shotList: [
-      "Shot on a pure white seamless background, soft even studio lighting, product centred, sharp focus.",
-      "Lifestyle scene showing the product in natural everyday use, warm daylight, shallow depth of field.",
-      "Extreme close-up detail shot of the product's texture, material and finish, macro lens.",
-      "Flat lay from directly above on a neutral surface with a few complementary props, clean composition.",
+      "On a pure white seamless background, soft studio light.",
+      "Lifestyle scene in everyday use, warm daylight.",
+      "Macro close-up of the material and texture.",
+      "Flat lay from directly above with a few simple props.",
     ],
     outputCount: 4,
     aspect: "square",
@@ -53,8 +52,7 @@ export const TEMPLATES: Record<"catalogue" | "blockworld" | "brickmini", SpaceTe
       { key: "video", label: "Your video (we use up to 6 seconds)", type: "video" },
       { key: "vibe", label: "World or vibe", type: "text", placeholder: "e.g. sunset over a jungle village" },
     ],
-    promptTemplate:
-      "Minecraft-style voxel game screenshot. The whole scene is rebuilt from cubes with pixel-art block textures: {video}. Setting and mood: {vibe}. Square-headed blocky characters, voxel terrain and voxel buildings, 3D block game render, nothing smooth or realistic.",
+    promptTemplate: "Minecraft-style voxel game screenshot of {video}. {vibe}. Everything built from cubes with pixel textures, blocky characters.",
     shotList: [],
     outputCount: 4,
     aspect: "wide",
@@ -72,11 +70,10 @@ export const TEMPLATES: Record<"catalogue" | "blockworld" | "brickmini", SpaceTe
       { key: "photo", label: "Photo of a person or pet", type: "image" },
       { key: "details", label: "Extra details (optional)", type: "text", placeholder: "e.g. holding a coffee cup", optional: true },
     ],
-    promptTemplate:
-      "LEGO-style toy minifigure. A glossy injection-moulded plastic brick minifigure of {photo}. Cylindrical toy head with a simple printed face, C-shaped claw hands, blocky moulded legs, outfit and colours printed on the plastic. {details}. Made entirely of toy bricks, macro toy photography, tilt-shift, not a real person.",
+    promptTemplate: "LEGO-style toy minifigure of {photo}. {details}. Glossy plastic brick figure, macro toy photography, tilt-shift.",
     shotList: [
-      "Full-body front view standing on a small green brick baseplate, clean studio background.",
-      "Three-quarter view inside a small brick-built diorama that matches the original setting.",
+      "Front view, standing on a green toy brick baseplate.",
+      "Inside a small toy brick diorama.",
     ],
     outputCount: 2,
     aspect: "square",

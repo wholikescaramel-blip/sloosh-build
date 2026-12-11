@@ -121,7 +121,7 @@ export default function Rules() {
 
       <Section n={8} title="About this prototype">
         <p>
-          Credits, top-ups and payouts are simulated: no real money moves. Images are drawn by a free model ({`Pollinations Flux`}) after Gemini describes your upload, so outputs are restyled re-drawings rather than edits of your photo. Video Spaces return a stylised frame sequence.
+          Credits, top-ups and payouts are simulated: no real money moves. Images are drawn by a free Pollinations image model after Gemini describes your upload, so outputs are restyled re-drawings rather than edits of your photo. Video Spaces return a stylised frame sequence.
         </p>
       </Section>
     </div>

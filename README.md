@@ -22,7 +22,7 @@ Built by Mesa BSL team. Credits, top-ups and payouts are simulated: no real mone
 
 - **All money, score, tier and rank maths** live in one module, `lib/econ.ts`, with every constant in `config/econ.ts`. Unit tests: `tests/econ.test.ts`.
 - **Runners** have no account: a random ID in localStorage (mirrored in a cookie) and a wallet row with 20 free credits.
-- **Images** are drawn by the free Pollinations Flux model. Gemini (free tier) first describes the uploaded photo or video frames, then Flux draws the restyled image. Outputs are re-drawings, not edits of the photo. Video Spaces take frames from the clip in the browser, restyle each one, and play them back.
+- **Images** are drawn by the free Pollinations image model. Gemini (free tier) first describes the uploaded photo or video frames, then the image model draws the restyled image. Outputs are re-drawings, not edits of the photo. Video Spaces take frames from the clip in the browser, restyle each one, and play them back.
 - **The free image endpoint allows about 1 image every 45 seconds per IP**, so runs draw one image at a time and the page fills in as each arrives. If `POLLINATIONS_API_KEY` has budget, the keyed endpoint is used instead and images take a few seconds.
 - **Live updates** use polling (every few seconds), not websockets.
 

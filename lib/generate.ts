@@ -30,7 +30,7 @@ export type Prepared = { batchId: string; count: number; perImage: number };
 export type DrawResult = { output: RunOutput; balance: { free: number; bought: number }; askRating: boolean };
 
 const fill = (template: string, values: Record<string, string>) =>
-  template.replace(/\{(\w+)\}/g, (_, k: string) => (values[k] ?? "").trim()).replace(/\s+\./g, ".").replace(/\s{2,}/g, " ").trim();
+  template.replace(/\{(\w+)\}/g, (_, k: string) => (values[k] ?? "").trim()).replace(/\s+\./g, ".").replace(/\.{2,}/g, ".").replace(/\s{2,}/g, " ").trim();
 
 async function spaceBySlug(slug: string): Promise<SpaceRow> {
   const rows = await sql`select * from spaces where slug = ${slug}`;
