@@ -54,7 +54,7 @@ export const TEMPLATES: Record<"catalogue" | "blockworld" | "brickmini", SpaceTe
       { key: "vibe", label: "World or vibe", type: "text", placeholder: "e.g. sunset over a jungle village" },
     ],
     promptTemplate:
-      "Minecraft-style voxel game animation frame. Everything is built from cubes with blocky pixel textures; characters have square heads and blocky limbs; 3D game render look. Recreate this scene in that style: {video}. Setting and mood: {vibe}.",
+      "Minecraft-style voxel game screenshot. The whole scene is rebuilt from cubes with pixel-art block textures: {video}. Setting and mood: {vibe}. Square-headed blocky characters, voxel terrain and voxel buildings, 3D block game render, nothing smooth or realistic.",
     shotList: [],
     outputCount: 4,
     aspect: "wide",
@@ -73,7 +73,7 @@ export const TEMPLATES: Record<"catalogue" | "blockworld" | "brickmini", SpaceTe
       { key: "details", label: "Extra details (optional)", type: "text", placeholder: "e.g. holding a coffee cup", optional: true },
     ],
     promptTemplate:
-      "A LEGO-style plastic toy brick minifigure version of this subject: {photo}. Glossy injection-moulded plastic, C-shaped hands, cylindrical head with a printed face, outfit and colours matched as toy prints. {details}. Macro photography, tilt-shift, soft light.",
+      "LEGO-style toy minifigure. A glossy injection-moulded plastic brick minifigure of {photo}. Cylindrical toy head with a simple printed face, C-shaped claw hands, blocky moulded legs, outfit and colours printed on the plastic. {details}. Made entirely of toy bricks, macro toy photography, tilt-shift, not a real person.",
     shotList: [
       "Full-body front view standing on a small green brick baseplate, clean studio background.",
       "Three-quarter view inside a small brick-built diorama that matches the original setting.",

@@ -25,9 +25,10 @@ export function parseDataUrl(dataUrl: string): InlineImage | null {
 export async function describeImages(images: InlineImage[], focus: string): Promise<string[]> {
   if (!images.length) return [];
   const instruction =
-    `You will see ${images.length} picture(s). For EACH picture, in order, write one compact visual description ` +
-    `(max 60 words) that an image generator could use to redraw it: the main subject (person, product or object), ` +
-    `their clothing, colours, materials, pose or angle, the setting and background, and the lighting. ` +
+    `You will see ${images.length} picture(s). For EACH picture, in order, write one short description ` +
+    `(max 35 words) of WHAT is shown, so an artist can redraw it in a completely different art style: the main subject ` +
+    `(person, animal, product or object), clothing, colours, pose or action, and the setting. ` +
+    `Do NOT describe how it was photographed: no words like photo, photograph, realistic, studio, lighting, camera, lens, shadow. ` +
     `No names, no guesses about identity, no text in the image. Focus: ${focus}. ` +
     `Reply as JSON: {"descriptions": ["...", ...]} with exactly ${images.length} item(s).`;
   const contents = [{ role: "user", parts: [{ text: instruction }, ...images.map((i) => ({ inlineData: { mimeType: i.mime, data: i.b64 } }))] }];
