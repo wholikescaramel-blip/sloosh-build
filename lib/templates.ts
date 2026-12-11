@@ -68,7 +68,7 @@ export const TEMPLATES: Record<"catalogue" | "blockworld" | "brickmini", SpaceTe
     kind: "image",
     inputs: [
       { key: "photo", label: "Photo of a person or pet", type: "image" },
-      { key: "details", label: "Extra details (optional)", type: "text", placeholder: "e.g. holding a coffee cup", optional: true },
+      { key: "details", label: "Extra details", type: "text", placeholder: "e.g. holding a coffee cup", optional: true },
     ],
     promptTemplate: "LEGO-style toy minifigure of {photo}. {details}. Glossy plastic brick figure, macro toy photography, tilt-shift.",
     shotList: [

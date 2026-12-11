@@ -160,8 +160,13 @@ export async function publishSpace(input: PublishInput): Promise<Result<{ slug: 
   let coverId: string | null = null;
   try {
     coverId = await storeImage(input.cover);
+    if (!coverId && input.parentSpaceId) {
+      // A remix starts with its original's cover until the creator uploads their own.
+      const p = await sql`select cover_image_id from spaces where id = ${input.parentSpaceId}`;
+      coverId = (p[0]?.cover_image_id as string) ?? null;
+    }
     if (!coverId) {
-      const img = await drawImage(input.coverPrompt || `${name}: ${template.replace(/\{\w+\}/g, "a striking example")}`, { width: 768, height: input.aspect === "wide" ? 432 : 768, seed: 42 });
+      const img = await drawImage(input.coverPrompt || `${name}: ${template.replace(/\{\w+\}/g, "a striking example")}`, { width: input.aspect === "wide" ? 960 : 768, height: input.aspect === "wide" ? 544 : 768, seed: 42, maxWaitMs: 100_000 });
       const r = await sql`insert into images (mime, b64) values (${img.mime}, ${img.b64}) returning id`;
       coverId = r[0].id as string;
     }
