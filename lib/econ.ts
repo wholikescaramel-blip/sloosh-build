@@ -264,6 +264,6 @@ export function payoutBalances(earnings: EarningRow[], paidOutUsd: number, now =
   return { lifetime: round6(lifetime), pending: round6(lifetime - matured), available: round6(available), paidOut: round6(paidOutUsd) };
 }
 
-export function canRequestPayout(availableUsd: number): boolean {
-  return availableUsd >= ECON.MIN_PAYOUT_USD;
+export function canRequestPayout(availableUsd: number, minUsd = ECON.MIN_PAYOUT_USD): boolean {
+  return availableUsd >= minUsd;
 }

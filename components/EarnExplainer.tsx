@@ -4,7 +4,7 @@ import { useState } from "react";
 type Tier = { name: string; feeCap: number; slooshCut: number };
 
 /** "How you earn": move the sliders to see what one image and a month of runs pay. Same formula as the server. */
-export function EarnExplainer(props: { base: number; lowestCreditValue: number; tiers: Tier[]; founding: boolean }) {
+export function EarnExplainer(props: { base: number; lowestCreditValue: number; tiers: Tier[]; founding: boolean; minPayout: number }) {
   const [tierIdx, setTierIdx] = useState(0);
   const tier = props.tiers[tierIdx];
   const [fee, setFee] = useState(tier.feeCap);
@@ -52,7 +52,7 @@ export function EarnExplainer(props: { base: number; lowestCreditValue: number; 
         <li>· Each fee credit is valued at ${props.lowestCreditValue}, the lowest price a Sloosh credit sells for. You get {Math.round((1 - tier.slooshCut) * 100)}% of that (${(props.lowestCreditValue * (1 - tier.slooshCut)).toFixed(4)}) and Sloosh keeps {Math.round(tier.slooshCut * 100)}%.</li>
         {props.founding && <li className="text-accent">· Founding creator: Sloosh waives its cut for now, so you get the full ${props.lowestCreditValue} per fee credit.</li>}
         <li>· Runs paid with free starter credits raise your score and rank but pay $0.</li>
-        <li>· Your own runs never count. Earnings wait 10 minutes as Pending, then become Available. Payouts open at $1.</li>
+        <li>· Your own runs never count. Earnings wait 10 minutes as Pending, then become Available. Payouts open at ${props.minPayout.toFixed(2)}{props.minPayout < 1 ? " (demo setting; $1 at launch)" : ""}.</li>
       </ul>
     </div>
   );

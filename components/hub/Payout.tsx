@@ -6,6 +6,8 @@ import { NumberTicker } from "@/components/magic/NumberTicker";
 import { burst } from "@/components/magic/Confetti";
 import { requestPayout } from "@/lib/actions";
 
+const money = (n: number) => `$${n.toFixed(n < 1 ? 4 : 2)}`;
+
 export function PayoutCard({ available, pending, lifetime, min, name, handle }: { available: number; pending: number; lifetime: number; min: number; name: string; handle: string }) {
   const router = useRouter();
   const [busy, start] = useTransition();
@@ -56,7 +58,7 @@ export function PayoutCard({ available, pending, lifetime, min, name, handle }: 
               })
             }
           >
-            {busy ? "Requesting…" : available >= min ? `Request payout · $${available.toFixed(2)}` : `Payouts open at $${min.toFixed(2)}`}
+            {busy ? "Requesting…" : available >= min ? `Request payout · ${money(available)}` : `Payouts open at $${min.toFixed(2)}`}
           </button>
           {available < min && (
             <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-panel-2">
@@ -64,7 +66,9 @@ export function PayoutCard({ available, pending, lifetime, min, name, handle }: 
             </div>
           )}
           {error && <p className="mt-2 text-sm text-danger">{error}</p>}
-          <p className="mt-2 text-xs text-muted">Demo payout: recorded in the ledger, no money moves.</p>
+          <p className="mt-2 text-xs text-muted">
+            Demo payout: recorded in the ledger, no money moves.{min < 1 ? ` Demo minimum $${min.toFixed(2)} (launch: $1.00).` : ""}
+          </p>
         </div>
       </div>
       <AnimatePresence>{done && <Celebration amount={done.amount} at={done.at} name={name} handle={handle} onClose={() => setDone(null)} />}</AnimatePresence>
@@ -96,8 +100,8 @@ function Celebration({ amount, at, name, handle, onClose }: { amount: number; at
     g.font = "500 40px system-ui, sans-serif";
     g.fillText("I just got paid for my AI workflows", 80, 520);
     g.fillStyle = "#F5F5F7";
-    g.font = "800 220px system-ui, sans-serif";
-    g.fillText(`$${amount.toFixed(2)}`, 70, 760);
+    g.font = `800 ${amount < 1 ? 170 : 220}px system-ui, sans-serif`;
+    g.fillText(money(amount), 70, 760);
     g.font = "500 44px system-ui, sans-serif";
     g.fillText(`${name}${handle ? `  @${handle}` : ""}`, 80, 1120);
     g.fillStyle = "#8A8A96";
@@ -126,7 +130,7 @@ function Celebration({ amount, at, name, handle, onClose }: { amount: number; at
           <div className="dots pointer-events-none absolute inset-0" />
           <div className="relative">
             <div className="text-sm font-semibold text-accent">Payout requested</div>
-            <div className="display num mt-6 text-7xl">${amount.toFixed(2)}</div>
+            <div className="display num mt-6 text-6xl">{money(amount)}</div>
             <div className="mt-6 text-sm text-muted">{date}</div>
             <div className="mt-1 font-medium">
               {name} {handle && <span className="text-muted">@{handle}</span>}

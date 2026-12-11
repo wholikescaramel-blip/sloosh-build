@@ -34,7 +34,10 @@ export const ECON = {
 
   // Payouts.
   PAYOUT_HOLD_MINUTES: 10,
-  MIN_PAYOUT_USD: 1,
+  // Demo setting: payouts open at $0.05 so a first payout is reachable in a demo
+  // (about 8 paid images at a 10% fee). The real launch minimum is LAUNCH_MIN_PAYOUT_USD.
+  MIN_PAYOUT_USD: 0.05,
+  LAUNCH_MIN_PAYOUT_USD: 1,
 
   // Abuse limits.
   RUNS_PER_GUEST_PER_HOUR: 30,

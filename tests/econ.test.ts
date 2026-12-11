@@ -219,7 +219,13 @@ describe("payouts", () => {
     expect(b.lifetime).toBeCloseTo(1.5);
     expect(b.pending).toBeCloseTo(0.3);
     expect(b.available).toBeCloseTo(1.0);
-    expect(canRequestPayout(b.available)).toBe(true);
-    expect(canRequestPayout(0.99)).toBe(false);
+    expect(canRequestPayout(b.available, 1)).toBe(true);
+    expect(canRequestPayout(0.99, 1)).toBe(false);
+  });
+
+  it("uses the demo payout minimum by default, below the $1 launch minimum", () => {
+    expect(ECON.MIN_PAYOUT_USD).toBeLessThan(ECON.LAUNCH_MIN_PAYOUT_USD);
+    expect(canRequestPayout(ECON.MIN_PAYOUT_USD)).toBe(true);
+    expect(canRequestPayout(ECON.MIN_PAYOUT_USD - 0.0001)).toBe(false);
   });
 });

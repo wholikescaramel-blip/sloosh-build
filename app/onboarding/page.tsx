@@ -27,6 +27,7 @@ export default async function OnboardingPage() {
           lowestCreditValue: ECON.LOWEST_CREDIT_VALUE,
           tiers: ECON.TIERS,
           founding: ECON.FOUNDING_PHASE,
+          minPayout: ECON.MIN_PAYOUT_USD,
         }}
         builder={{
           initial: {

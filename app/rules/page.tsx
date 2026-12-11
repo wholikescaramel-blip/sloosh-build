@@ -58,7 +58,8 @@ export default function Rules() {
           Sloosh&apos;s margin per base credit is ${ECON.REVENUE_PER_CREDIT} − ${ECON.MODEL_COST_PER_CREDIT} = <b>${(ECON.REVENUE_PER_CREDIT - ECON.MODEL_COST_PER_CREDIT).toFixed(4)}</b>. ${ECON.REVENUE_PER_CREDIT} is the revenue per credit on the {ECON.REVENUE_PLAN_LABEL}.
         </p>
         <p>
-          Earnings stay <b>Pending for {ECON.PAYOUT_HOLD_MINUTES} minutes</b>, then become Available. Payouts open at <b>${ECON.MIN_PAYOUT_USD.toFixed(2)}</b>.
+          Earnings stay <b>Pending for {ECON.PAYOUT_HOLD_MINUTES} minutes</b>, then become Available. Payouts open at <b>${ECON.MIN_PAYOUT_USD.toFixed(2)}</b>
+          {ECON.MIN_PAYOUT_USD < ECON.LAUNCH_MIN_PAYOUT_USD && <> (demo setting, so a first payout is reachable in a demo; the launch minimum is ${ECON.LAUNCH_MIN_PAYOUT_USD.toFixed(2)})</>}.
         </p>
       </Section>
 
