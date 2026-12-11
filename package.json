@@ -10,7 +10,8 @@
     "test": "vitest run",
     "migrate": "node --env-file=.env.local scripts/migrate.mjs",
     "reset": "node --env-file=.env.local scripts/reset.mjs",
-    "seed": "node --env-file=.env.local ./node_modules/tsx/dist/cli.mjs scripts/seed.ts"
+    "seed": "node --env-file=.env.local ./node_modules/tsx/dist/cli.mjs scripts/seed.ts",
+    "creator-link": "node --env-file=.env.local scripts/creator-link.mjs"
   },
   "dependencies": {
     "@google/genai": "^3.9.0",

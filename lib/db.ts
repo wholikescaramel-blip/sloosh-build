@@ -51,7 +51,7 @@ export function toSpace(r: Record<string, unknown>): SpaceRow {
 
 export type CreatorRow = {
   id: number;
-  email: string;
+  email: string | null;
   name: string | null;
   handle: string | null;
   avatar_url: string | null;

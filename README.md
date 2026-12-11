@@ -11,7 +11,7 @@ Built by Mesa BSL team. Credits, top-ups and payouts are simulated: no real mone
 | Discover | `/` | Race to 1,000 live counter, leaderboards (Trending 7 days, All-time, Top creators 30 days, by category), masonry grid of Spaces, marquee of recent outputs |
 | Space | `/s/[slug]` | Input form, Generate with the full price, results (video Spaces play as a clip), your generations, overview, share and referral link, Remix |
 | Wallet | `/wallet` | Free and bought credits, run history, demo top-up |
-| Creator sign in | `/login` | One creator account (email and password) |
+| For creators | `/creator` | No login: the first person to tap "Start as the creator" becomes the one creator on that device |
 | Onboarding | `/onboarding` | Profile → How you earn (sliders) → publish your first Space (prefilled) |
 | Builder | `/build` | Build or remix a Space, set the fee, originality check, appeal |
 | Creator Hub | `/hub` | Available, Pending and Lifetime earnings, payout with celebration, tier and score, referral link, Spaces table, 14-day chart |
@@ -38,8 +38,10 @@ npm run dev                  # http://localhost:3000
 ```
 
 Then:
-1. Open `/login`, create the creator account and go through onboarding (it publishes Catalogue Pack).
+1. Open `/creator`, tap **Start as the creator** and go through onboarding (it publishes Catalogue Pack).
 2. `npm run seed` adds the other two founding Spaces (Blocky World Video, Brick Mini Me). It creates no runs.
+
+To use the Hub on another device, open **Use on another device** in the Hub and copy the private creator link. Lost it? `npm run creator-link -- https://your-site` prints it again.
 
 Other scripts: `npm test` (unit tests), `npm run build`, `npm run reset -- --yes` (deletes all data, keeps tables).
 
@@ -48,7 +50,7 @@ Other scripts: `npm test` (unit tests), `npm run build`, `npm run reset -- --yes
 | Name | Required | What it is |
 |---|---|---|
 | `DATABASE_URL` | yes | Postgres connection string (Neon pooled URL) |
-| `SESSION_SECRET` | yes | Long random string used to sign the creator session cookie |
+| `SESSION_SECRET` | yes | Long random string used to sign the creator cookie and the private creator link |
 | `GEMINI_API_KEY` | yes | Google AI Studio key (free tier), used to read uploaded photos and video frames |
 | `GEMINI_TEXT_MODEL` | no | Gemini model for reading uploads (default `gemini-3.5-flash-lite`) |
 | `POLLINATIONS_API_KEY` | no | Pollinations key. Only used when it has budget; without it the free anonymous endpoint is used |

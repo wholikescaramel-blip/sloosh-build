@@ -1,9 +1,10 @@
 import "server-only";
-import { createHmac, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
+import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { sql, type CreatorRow } from "@/lib/db";
 
-// One creator account in this build. Email + password, hashed with scrypt; session is a signed cookie.
+// One creator account in this build, with no password. The first visitor to tap "Start as the creator"
+// becomes the creator (a signed cookie); other devices get in with a private, signed creator link.
 export const CREATOR_COOKIE = "sc_creator";
 const secret = () => {
   const s = process.env.SESSION_SECRET;
@@ -12,20 +13,20 @@ const secret = () => {
 };
 const sign = (v: string) => createHmac("sha256", secret()).update(v).digest("hex");
 
-export function hashPassword(pw: string) {
-  const salt = randomBytes(16).toString("hex");
-  return `${salt}:${scryptSync(pw, salt, 64).toString("hex")}`;
-}
-
-export function checkPassword(pw: string, stored: string) {
-  const [salt, hash] = stored.split(":");
-  if (!salt || !hash) return false;
-  const a = Buffer.from(hash, "hex");
-  const b = scryptSync(pw, salt, 64);
-  return a.length === b.length && timingSafeEqual(a, b);
-}
-
 export const makeToken = (id: number) => `${id}.${sign(String(id))}`;
+
+/** Key for the private "open the Hub on another device" link. Different from the cookie value. */
+export const linkKey = (id: number) => `${id}.${sign(`link:${id}`)}`;
+
+export function readLinkKey(k?: string | null): number | null {
+  if (!k) return null;
+  const [v] = k.split(".");
+  const id = Number(v);
+  if (!Number.isInteger(id)) return null;
+  const good = Buffer.from(linkKey(id));
+  const got = Buffer.from(k);
+  return good.length === got.length && timingSafeEqual(good, got) ? id : null;
+}
 
 function readToken(t?: string): number | null {
   if (!t) return null;

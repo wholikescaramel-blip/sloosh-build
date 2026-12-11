@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 
 export default async function Build({ searchParams }: PageProps<"/build">) {
   const me = await currentCreator();
-  if (!me) redirect("/login");
+  if (!me) redirect("/creator");
   const { remix } = await searchParams;
   const tier = await creatorTier(me.id);
   let initial: BuilderInitial = {

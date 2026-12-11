@@ -13,7 +13,7 @@ const links = [
 export function Nav({ creator }: { creator: { name: string | null; onboarded: boolean } | null }) {
   const path = usePathname();
   const g = useGuest();
-  const creatorHref = creator ? (creator.onboarded ? "/hub" : "/onboarding") : "/login";
+  const creatorHref = creator ? (creator.onboarded ? "/hub" : "/onboarding") : "/creator";
   const active = (h: string) => (h === "/" ? path === "/" : path.startsWith(h));
   return (
     <>
@@ -37,7 +37,7 @@ export function Nav({ creator }: { creator: { name: string | null; onboarded: bo
               {g.ready ? (g.free + g.bought).toFixed(2) : "…"} credits
             </Link>
             <Link href={creatorHref} className={`btn hidden py-1.5 md:inline-flex ${active("/hub") || active("/build") ? "border-accent" : ""}`}>
-              {creator ? "Creator Hub" : "Creator sign in"}
+              {creator ? "Creator Hub" : "For creators"}
             </Link>
           </div>
         </div>

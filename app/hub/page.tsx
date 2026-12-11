@@ -7,9 +7,9 @@ import { RunsChart } from "@/components/hub/RunsChart";
 import { AppealButton, FeeEditor } from "@/components/hub/SpaceRowActions";
 import { CopyLink } from "@/components/SpaceTabs";
 import { NumberTicker } from "@/components/magic/NumberTicker";
-import { currentCreator } from "@/lib/auth";
+import { currentCreator, linkKey } from "@/lib/auth";
+import { DeviceLink } from "@/components/hub/DeviceLink";
 import { imgUrl, num, sql, toSpace } from "@/lib/db";
-import { signOut } from "@/lib/actions";
 import { creatorMoney, creatorStats, runsByDay, spaceStatsMap } from "@/lib/stats";
 
 export const dynamic = "force-dynamic";
@@ -33,7 +33,7 @@ function Bar({ label, value, target }: { label: string; value: number; target: n
 
 export default async function Hub() {
   const me = await currentCreator();
-  if (!me) redirect("/login");
+  if (!me) redirect("/creator");
   if (!me.onboarded) redirect("/onboarding");
   const [stats, money, chart, statMap, spaceRows, appeals, lineage, h] = await Promise.all([
     creatorStats(me.id),
@@ -64,9 +64,7 @@ export default async function Hub() {
         </div>
         <div className="flex gap-2">
           <Link href="/build" className="btn btn-primary">New Space</Link>
-          <form action={signOut}>
-            <button className="btn">Sign out</button>
-          </form>
+          <DeviceLink url={`${proto}://${host}/creator/open?key=${linkKey(me.id)}`} />
         </div>
       </div>
 

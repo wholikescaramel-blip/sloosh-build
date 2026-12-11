@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 
 export default async function OnboardingPage() {
   const me = await currentCreator();
-  if (!me) redirect("/login");
+  if (!me) redirect("/creator");
   const tier = await creatorTier(me.id);
   const count = await sql`select count(*)::int as n from spaces where creator_id = ${me.id}`;
   const t = TEMPLATES.catalogue;

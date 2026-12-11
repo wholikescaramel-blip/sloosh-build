@@ -6,7 +6,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { CATEGORIES, ECON, MODELS, type ModelId } from "@/config/econ";
 import { drawImage, parseDataUrl } from "@/lib/ai";
-import { checkPassword, CREATOR_COOKIE, creatorExists, currentCreator, hashPassword, makeToken } from "@/lib/auth";
+import { CREATOR_COOKIE, currentCreator, makeToken } from "@/lib/auth";
 import { sql, type InputField } from "@/lib/db";
 import { baseCreditsForModel, canRequestPayout, effectiveFeePct, jaccardTrigrams, similarityBand, type Band } from "@/lib/econ";
 import { currentGuest } from "@/lib/guest";
@@ -16,30 +16,13 @@ type Result<T = object> = ({ ok: true } & T) | { ok: false; error: string };
 
 // ---------------- Creator account ----------------
 
-export async function signUp(_: unknown, form: FormData): Promise<Result> {
-  if (await creatorExists()) return { ok: false, error: "The creator account already exists. Sign in instead." };
-  const email = String(form.get("email") ?? "").trim().toLowerCase();
-  const password = String(form.get("password") ?? "");
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { ok: false, error: "Enter a valid email." };
-  if (password.length < 8) return { ok: false, error: "Use at least 8 characters for the password." };
+/** No email or password: the first person to tap "Start as the creator" becomes the creator on this device. */
+export async function startAsCreator(): Promise<Result> {
   const code = randomBytes(4).toString("hex");
-  const rows = await sql`insert into creators (email, password_hash, referral_code) values (${email}, ${hashPassword(password)}, ${code}) returning id`;
+  const rows = await sql`insert into creators (referral_code) select ${code} where not exists (select 1 from creators) returning id`;
+  if (!rows[0]) return { ok: false, error: "The creator is already set up. Open the private creator link from the Hub on this device." };
   await setSession(rows[0].id as number);
   redirect("/onboarding");
-}
-
-export async function signIn(_: unknown, form: FormData): Promise<Result> {
-  const email = String(form.get("email") ?? "").trim().toLowerCase();
-  const password = String(form.get("password") ?? "");
-  const rows = await sql`select id, password_hash, onboarded from creators where email = ${email}`;
-  if (!rows[0] || !checkPassword(password, rows[0].password_hash as string)) return { ok: false, error: "Email or password is wrong." };
-  await setSession(rows[0].id as number);
-  redirect(rows[0].onboarded ? "/hub" : "/onboarding");
-}
-
-export async function signOut() {
-  (await cookies()).delete(CREATOR_COOKIE);
-  redirect("/");
 }
 
 async function setSession(id: number) {

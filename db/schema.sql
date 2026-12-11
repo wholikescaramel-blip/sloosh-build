@@ -3,8 +3,8 @@ create extension if not exists pgcrypto;
 
 create table if not exists creators (
   id serial primary key,
-  email text not null unique,
-  password_hash text not null,
+  email text unique,
+  password_hash text,
   name text,
   handle text unique,
   avatar_url text,
@@ -134,3 +134,7 @@ create table if not exists batches (
   created_at timestamptz not null default now()
 );
 create unique index if not exists runs_batch_frame on runs(batch_id, frame_index);
+
+-- No-password creator (11 Dec 2026): older databases made these required.
+alter table creators alter column email drop not null;
+alter table creators alter column password_hash drop not null;
